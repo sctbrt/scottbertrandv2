@@ -89,9 +89,9 @@ const config: Config = {
         "in-out": "var(--ease-in-out)",
       },
       animation: {
-        "fade-in": "fadeIn var(--duration-normal) var(--ease-out)",
-        "fade-up": "fadeUp var(--duration-normal) var(--ease-out)",
-        "scale-in": "scaleIn var(--duration-fast) var(--ease-out)",
+        "fade-in": "fadeIn var(--duration-normal) var(--ease-out) forwards",
+        "fade-up": "fadeUp 0.6s var(--ease-out) forwards",
+        "scale-in": "scaleIn var(--duration-fast) var(--ease-out) forwards",
       },
       keyframes: {
         fadeIn: {
@@ -99,7 +99,7 @@ const config: Config = {
           "100%": { opacity: "1" },
         },
         fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         scaleIn: {

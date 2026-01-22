@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { System } from "@/types/system";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Pill } from "@/components/ui/pill";
 import { trackFilterChange } from "@/lib/analytics";
@@ -30,62 +30,85 @@ function SystemCard({ system }: { system: System }) {
         : "secondary";
 
   return (
-    <Link href={`/systems/${system.slug}`} className="group block">
+    <Link href={`/systems/${system.slug}`} className="group block h-full">
       <Card
         className={cn(
-          "h-full",
-          "transition-all duration-200",
-          "hover:shadow-md hover:border-muted-foreground/20",
+          "h-full overflow-hidden",
+          "transition-all duration-300",
+          "hover:shadow-lg hover:-translate-y-1",
           "group-focus-visible:ring-2 group-focus-visible:ring-ring"
         )}
       >
         {/* Hero image placeholder */}
-        {system.hero && (
+        <div
+          className={cn(
+            "aspect-[16/10] w-full relative overflow-hidden",
+            "bg-gradient-to-br from-muted to-muted/50"
+          )}
+        >
           <div
             className={cn(
-              "aspect-video w-full",
-              "bg-muted rounded-t-lg",
-              "flex items-center justify-center",
-              "text-muted-foreground text-body-sm"
+              "absolute inset-0",
+              "bg-gradient-to-br from-primary/5 to-transparent",
+              "group-hover:from-primary/10 transition-colors duration-300"
             )}
-          >
-            {/* Image would go here */}
-            <span>Preview</span>
+          />
+          {/* Category label overlay */}
+          <div className="absolute bottom-3 left-3">
+            <span className="text-caption font-medium px-2 py-1 bg-background/90 backdrop-blur-sm rounded">
+              {system.category}
+            </span>
           </div>
-        )}
+        </div>
 
-        <CardHeader>
-          <div className="flex items-start justify-between gap-2">
-            <CardTitle className="group-hover:text-muted-foreground transition-colors">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-3">
+            <CardTitle className="text-heading-sm group-hover:text-primary transition-colors">
               {system.title}
             </CardTitle>
             <Badge variant={statusVariant} className="shrink-0">
               {system.status}
             </Badge>
           </div>
-          <CardDescription>{system.category}</CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="pt-0 space-y-4">
           {system.excerpt && (
-            <p className="text-body-sm text-muted-foreground mb-4">
+            <p className="text-body-sm text-muted-foreground line-clamp-2">
               {system.excerpt}
             </p>
           )}
 
-          {/* Outcomes preview */}
+          {/* Outcomes preview - styled as impact metrics */}
           {system.outcomes.length > 0 && (
+            <div className="pt-4 border-t border-border">
+              <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                Key Outcomes
+              </p>
+              <ul className="space-y-1">
+                {system.outcomes.slice(0, 2).map((outcome) => (
+                  <li key={outcome} className="flex items-start gap-2 text-body-sm">
+                    <span className="text-primary mt-0.5">→</span>
+                    <span className="font-medium">{outcome}</span>
+                  </li>
+                ))}
+                {system.outcomes.length > 2 && (
+                  <li className="text-caption text-muted-foreground">
+                    +{system.outcomes.length - 2} more outcomes
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+
+          {/* Capabilities tags */}
+          {system.capabilities.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
-              {system.outcomes.slice(0, 2).map((outcome) => (
-                <Badge key={outcome} variant="outline" className="text-caption">
-                  {outcome}
+              {system.capabilities.slice(0, 3).map((cap) => (
+                <Badge key={cap} variant="outline" className="text-caption">
+                  {cap}
                 </Badge>
               ))}
-              {system.outcomes.length > 2 && (
-                <Badge variant="outline" className="text-caption">
-                  +{system.outcomes.length - 2} more
-                </Badge>
-              )}
             </div>
           )}
         </CardContent>

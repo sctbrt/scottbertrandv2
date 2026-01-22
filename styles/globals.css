@@ -200,6 +200,11 @@
   }
 }
 
+/* Animation utilities */
+.animate-fade-up {
+  opacity: 0;
+}
+
 /* Drawer animations */
 @keyframes slideInLeft {
   from {

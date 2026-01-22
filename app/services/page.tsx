@@ -1,57 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { generatePageMetadata, generateServiceSchema, JsonLd } from "@/lib/seo";
-import { formatPriceRange } from "@/lib/utils";
-import { Section, SectionHeader } from "@/components/layout";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Section } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-/**
- * Page metadata
- */
 export const metadata: Metadata = generatePageMetadata({
-  title: "Services",
+  title: "Services & Pricing",
   description:
-    "Web design and development packages with transparent pricing. From landing pages to full platform builds.",
+    "Three structured packages for brand and web systems. Transparent CAD pricing, clear deliverables, no surprises.",
   path: "/services",
 });
 
-/**
- * Service packages data
- */
 const packages = [
   {
     id: "foundation",
     name: "Foundation",
-    tagline: "For businesses starting fresh",
+    price: "$5,000 – $8,000",
+    timeline: "2–3 weeks",
+    idealFor: "New businesses, side projects, or complete refreshes that need a professional starting point.",
     description:
-      "A professional web presence built on solid foundations. Perfect for new businesses or those ready for a complete refresh.",
+      "A solid web presence built on proper foundations. No templates—custom design and clean code from day one.",
     deliverables: [
       "5-page responsive website",
-      "Mobile-optimized design",
+      "Custom design (not templates)",
+      "Mobile-first development",
       "Basic SEO setup",
-      "Contact form integration",
-      "Analytics installation",
-      "1 round of revisions",
+      "Contact form",
+      "Analytics integration",
+      "1 revision round",
     ],
-    timeline: { min: 2, max: 3, unit: "weeks" as const },
-    price: { min: 5000, max: 8000 },
-    exclusions: [
-      "Custom illustrations",
-      "E-commerce functionality",
-      "CMS integration",
-      "Ongoing maintenance",
+    outcomes: [
+      "Professional online presence",
+      "Mobile-ready from launch",
+      "Fast load times",
     ],
-    popular: false,
+    notIncluded: ["CMS", "E-commerce", "Ongoing maintenance"],
   },
   {
     id: "growth",
     name: "Growth",
-    tagline: "For businesses ready to scale",
+    price: "$12,000 – $20,000",
+    timeline: "4–6 weeks",
+    idealFor: "Scaling businesses that need a conversion-focused system with room to grow.",
     description:
-      "A conversion-focused system with advanced features. Includes CMS for easy content management and performance optimization.",
+      "A complete brand and web system designed to convert. CMS for easy updates, performance optimized, built to scale.",
     deliverables: [
       "Up to 15 pages",
       "Custom design system",
@@ -59,24 +53,25 @@ const packages = [
       "Advanced SEO optimization",
       "Performance optimization",
       "Form automation",
-      "2 rounds of revisions",
+      "2 revision rounds",
       "30-day post-launch support",
     ],
-    timeline: { min: 4, max: 6, unit: "weeks" as const },
-    price: { min: 12000, max: 20000 },
-    exclusions: [
-      "E-commerce (available as add-on)",
-      "Custom integrations",
-      "Ongoing retainer",
+    outcomes: [
+      "Higher conversion rates",
+      "Easy content management",
+      "Scalable architecture",
     ],
+    notIncluded: ["E-commerce (add-on available)", "Custom integrations"],
     popular: true,
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    tagline: "For complex requirements",
+    price: "$30,000 – $75,000",
+    timeline: "8–16 weeks",
+    idealFor: "Complex requirements that demand custom architecture, integrations, or app-like functionality.",
     description:
-      "Full-scale web application development. Custom architecture, integrations, and ongoing partnership for mission-critical systems.",
+      "Full-scale web application development. Custom everything—architecture, integrations, and ongoing partnership.",
     deliverables: [
       "Unlimited pages",
       "Custom web application",
@@ -88,208 +83,269 @@ const packages = [
       "90-day post-launch support",
       "Documentation & training",
     ],
-    timeline: { min: 8, max: 16, unit: "weeks" as const },
-    price: { min: 30000, max: 75000 },
-    exclusions: [
-      "Ongoing hosting (quoted separately)",
-      "Third-party subscription costs",
+    outcomes: [
+      "Mission-critical reliability",
+      "Custom business logic",
+      "Long-term scalability",
     ],
-    popular: false,
+    notIncluded: ["Ongoing hosting (quoted separately)"],
   },
 ];
 
-/**
- * FAQs data
- */
 const faqs = [
   {
-    question: "What's included in the price?",
+    question: "What's included in every package?",
     answer:
-      "All packages include design, development, testing, and deployment. You own 100% of the code and assets. Hosting and domain costs are separate and typically run $10-50/month depending on your needs.",
+      "Design, development, testing, and deployment. You own 100% of the code and assets—no licensing fees, no lock-in. Hosting and domain costs are separate (typically $10-50/month).",
   },
   {
     question: "How does payment work?",
     answer:
-      "We require 50% upfront to begin work, with the remaining 50% due before launch. For Enterprise projects, we can discuss milestone-based payments.",
+      "50% deposit to begin, 50% before launch. For Enterprise projects, we can structure milestone-based payments. All prices are in CAD.",
   },
   {
-    question: "What if I need changes after launch?",
+    question: "What if my project doesn't fit a package?",
     answer:
-      "All packages include post-launch support as specified. After that period, we offer hourly support at $150/hour or can discuss a retainer arrangement.",
+      "Most projects are custom-scoped anyway. Packages give you a starting framework, but every proposal is tailored to your specific needs. Tell me what you're building and I'll quote accordingly.",
   },
   {
-    question: "Do you offer ongoing maintenance?",
+    question: "What happens after launch?",
     answer:
-      "Yes, we offer monthly maintenance plans starting at $500/month. This includes security updates, performance monitoring, content updates, and priority support.",
+      "All packages include post-launch support as specified. After that, I offer hourly support ($150/hr) or monthly retainers starting at $500/month for ongoing maintenance, updates, and priority access.",
   },
   {
     question: "What's your refund policy?",
     answer:
-      "If we haven't started work, you'll receive a full refund. Once work begins, the deposit covers work completed to date. We're committed to your satisfaction and will work with you to resolve any concerns.",
+      "Full refund if work hasn't started. Once we begin, the deposit covers work completed to date. I'm committed to your satisfaction—if something isn't right, we'll work together to fix it.",
   },
 ];
 
-/**
- * Services Page
- */
 export default function ServicesPage() {
   return (
     <>
-      {/* JSON-LD */}
       <JsonLd
         data={generateServiceSchema({
-          name: "Web Design & Development Services",
+          name: "Brand & Web Systems Services",
           description:
-            "Professional web design and development services with transparent pricing.",
+            "Custom brand and web system development with transparent pricing.",
         })}
       />
 
       {/* Hero */}
       <Section>
-        <SectionHeader
-          subtitle="Services"
-          title="Packages & Pricing"
-          description="Transparent pricing for every stage of growth. No hidden fees, no surprises. Every project is scoped individually to match your exact needs."
-        />
+        <div className="max-w-3xl">
+          <p className="text-body-sm font-medium text-muted-foreground uppercase tracking-wide mb-4">
+            Services & Pricing
+          </p>
+          <h1 className="text-display font-semibold mb-6">
+            Clear packages.
+            <br />
+            <span className="text-muted-foreground">Honest pricing.</span>
+          </h1>
+          <p className="text-body-lg text-muted-foreground">
+            Three structured packages to match your stage and needs. No hidden
+            fees, no vague &quot;it depends.&quot; If your project doesn&apos;t
+            fit a package, I&apos;ll scope it custom.
+          </p>
+        </div>
       </Section>
 
       {/* Packages */}
       <Section className="pt-0">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="space-y-6">
           {packages.map((pkg) => (
-            <Card
+            <div
               key={pkg.id}
               className={cn(
-                "relative flex flex-col",
-                pkg.popular && "border-primary shadow-md"
+                "relative rounded-xl border",
+                "overflow-hidden",
+                pkg.popular
+                  ? "border-primary bg-primary/[0.02]"
+                  : "border-border"
               )}
             >
               {pkg.popular && (
-                <Badge className="absolute -top-3 left-6">Most Popular</Badge>
+                <div className="absolute top-0 right-0">
+                  <Badge className="rounded-none rounded-bl-lg">
+                    Most Popular
+                  </Badge>
+                </div>
               )}
 
-              <CardHeader>
-                <CardDescription>{pkg.tagline}</CardDescription>
-                <CardTitle className="text-heading-lg">{pkg.name}</CardTitle>
-                <p className="text-body-sm text-muted-foreground mt-2">
-                  {pkg.description}
-                </p>
-              </CardHeader>
-
-              <CardContent className="flex-1">
-                {/* Price */}
-                <div className="mb-6">
-                  <p className="text-display font-semibold">
-                    {formatPriceRange(pkg.price.min, pkg.price.max)}
-                  </p>
-                  <p className="text-body-sm text-muted-foreground">
-                    {pkg.timeline.min}-{pkg.timeline.max} {pkg.timeline.unit}
-                  </p>
-                </div>
-
-                {/* Deliverables */}
-                <div className="mb-6">
-                  <h4 className="text-body-sm font-semibold mb-3">
-                    What&apos;s included:
-                  </h4>
-                  <ul className="space-y-2">
-                    {pkg.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-body-sm"
-                      >
-                        <span className="text-primary mt-0.5">✓</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Exclusions */}
+              <div className="grid lg:grid-cols-[1fr,2fr] gap-8 p-8 lg:p-10">
+                {/* Left: Summary */}
                 <div>
-                  <h4 className="text-body-sm font-semibold mb-3 text-muted-foreground">
-                    Not included:
-                  </h4>
-                  <ul className="space-y-1">
-                    {pkg.exclusions.map((item) => (
-                      <li
-                        key={item}
-                        className="text-caption text-muted-foreground"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CardContent>
+                  <h2 className="text-heading-xl font-semibold mb-2">
+                    {pkg.name}
+                  </h2>
+                  <p className="text-display font-semibold text-primary mb-1">
+                    {pkg.price}
+                  </p>
+                  <p className="text-body-sm text-muted-foreground mb-6">
+                    {pkg.timeline} • CAD
+                  </p>
 
-              <CardFooter>
-                <Link
-                  href="/request"
-                  className={cn(
-                    "inline-flex items-center justify-center gap-2 w-full h-11 rounded-md font-medium transition-all",
-                    pkg.popular
-                      ? "bg-primary text-primary-foreground hover:opacity-90"
-                      : "border border-border hover:bg-secondary"
-                  )}
-                >
-                  Get Started
-                  <ArrowRightIcon size={16} />
-                </Link>
-              </CardFooter>
-            </Card>
+                  <p className="text-body-sm text-muted-foreground mb-6">
+                    {pkg.description}
+                  </p>
+
+                  <Link
+                    href="/request"
+                    className={cn(
+                      "group inline-flex items-center justify-center gap-2",
+                      "w-full h-11 rounded-md",
+                      "font-medium transition-all",
+                      pkg.popular
+                        ? "bg-primary text-primary-foreground hover:opacity-90"
+                        : "border border-border hover:bg-secondary"
+                    )}
+                  >
+                    Get Started
+                    <ArrowRightIcon
+                      size={16}
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+
+                {/* Right: Details */}
+                <div className="grid md:grid-cols-2 gap-8">
+                  {/* Ideal for */}
+                  <div className="md:col-span-2">
+                    <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                      Ideal For
+                    </p>
+                    <p className="text-body">{pkg.idealFor}</p>
+                  </div>
+
+                  {/* Deliverables */}
+                  <div>
+                    <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                      What You Get
+                    </p>
+                    <ul className="space-y-2">
+                      {pkg.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-body-sm"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-primary mt-2 shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Outcomes + Not included */}
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                        Outcomes
+                      </p>
+                      <ul className="space-y-2">
+                        {pkg.outcomes.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-body-sm font-medium"
+                          >
+                            <span className="text-primary">→</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                        Not Included
+                      </p>
+                      <p className="text-body-sm text-muted-foreground">
+                        {pkg.notIncluded.join(" • ")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* Custom quote note */}
-      <Section className="py-8 bg-secondary/30">
-        <div className="text-center">
-          <p className="text-body text-muted-foreground">
-            Need something different? Every project is unique.{" "}
-            <Link href="/request" className="font-medium hover:underline">
-              Request a custom quote
-            </Link>
-            .
+      {/* Custom */}
+      <Section className="bg-secondary/30">
+        <div className="max-w-2xl mx-auto text-center">
+          <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-4">
+            Don&apos;t see what you need?
           </p>
+          <h2 className="text-heading-xl font-semibold mb-4">
+            Every project is custom-scoped.
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            These packages are starting points, not limitations. Tell me what
+            you&apos;re building and I&apos;ll put together a proposal that fits
+            your exact requirements.
+          </p>
+          <Link
+            href="/request"
+            className="inline-flex items-center gap-2 text-body font-medium hover:gap-3 transition-all"
+          >
+            Request a custom quote
+            <ArrowRightIcon size={16} />
+          </Link>
         </div>
       </Section>
 
       {/* FAQs */}
       <Section>
-        <SectionHeader
-          title="Frequently Asked Questions"
-          align="center"
-        />
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-caption font-medium text-muted-foreground uppercase tracking-wide mb-4">
+              Questions
+            </p>
+            <h2 className="text-heading-xl font-semibold">
+              Frequently Asked
+            </h2>
+          </div>
 
-        <div className="max-w-2xl mx-auto space-y-6">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="border-b border-border pb-6">
-              <h3 className="text-heading-sm font-semibold mb-2">
-                {faq.question}
-              </h3>
-              <p className="text-muted-foreground">{faq.answer}</p>
-            </div>
-          ))}
+          <div className="space-y-8">
+            {faqs.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="text-heading-sm font-semibold mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-muted-foreground">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
       {/* CTA */}
       <Section className="border-t border-border">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-heading-xl font-semibold mb-4">
-            Ready to Get Started?
+          <h2 className="text-heading-xl md:text-display font-semibold mb-6">
+            Ready to invest in a system that works?
           </h2>
-          <p className="text-body-lg text-muted-foreground mb-8">
-            Tell us about your project and we&apos;ll put together a proposal
-            tailored to your needs.
+          <p className="text-body-lg text-muted-foreground mb-10">
+            Tell me about your project. I&apos;ll respond within 48 hours with
+            an honest assessment and a tailored proposal.
           </p>
           <Link
             href="/request"
-            className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-md font-medium bg-primary text-primary-foreground hover:opacity-90 transition-all"
+            className={cn(
+              "group inline-flex items-center justify-center gap-2",
+              "h-14 px-8 rounded-md",
+              "text-body-lg font-medium",
+              "bg-primary text-primary-foreground",
+              "transition-all duration-200",
+              "hover:gap-3"
+            )}
           >
-            Request a Proposal
-            <ArrowRightIcon size={20} />
+            Start Your Project
+            <ArrowRightIcon
+              size={20}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </Section>

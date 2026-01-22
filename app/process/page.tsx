@@ -146,11 +146,20 @@ export default function ProcessPage() {
     <>
       {/* Hero */}
       <Section>
-        <SectionHeader
-          subtitle="Process"
-          title="How We Work"
-          description="A proven six-phase process that delivers predictable results. Every step is designed to keep your project on track and aligned with your goals."
-        />
+        <div className="max-w-3xl">
+          <p className="text-body-sm font-medium text-muted-foreground uppercase tracking-wide mb-4">
+            Process
+          </p>
+          <h1 className="text-display font-semibold mb-6">
+            Systematic execution.
+            <br />
+            <span className="text-muted-foreground">Predictable outcomes.</span>
+          </h1>
+          <p className="text-body-lg text-muted-foreground">
+            No surprises, no endless revisions, no scope creep. Six proven phases that
+            transform your vision into a high-performing system—on time and on budget.
+          </p>
+        </div>
       </Section>
 
       {/* Timeline */}
@@ -258,21 +267,31 @@ export default function ProcessPage() {
       </Section>
 
       {/* CTA */}
-      <Section>
+      <Section className="border-t border-border">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-heading-xl font-semibold mb-4">
-            Ready to Start?
+          <h2 className="text-heading-xl md:text-display font-semibold mb-6">
+            Ready to stop guessing and start building?
           </h2>
-          <p className="text-body-lg text-muted-foreground mb-8">
-            The first step is a conversation. Tell us about your project and
-            we&apos;ll take it from there.
+          <p className="text-body-lg text-muted-foreground mb-10">
+            Every project starts with understanding. Tell me what you&apos;re building
+            and I&apos;ll show you exactly how we&apos;ll get there together.
           </p>
           <Link
             href="/request"
-            className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-md font-medium bg-primary text-primary-foreground hover:opacity-90 transition-all"
+            className={cn(
+              "group inline-flex items-center justify-center gap-2",
+              "h-14 px-8 rounded-md",
+              "text-body-lg font-medium",
+              "bg-primary text-primary-foreground",
+              "transition-all duration-200",
+              "hover:gap-3"
+            )}
           >
-            Start the Process
-            <ArrowRightIcon size={20} />
+            Start Your Project
+            <ArrowRightIcon
+              size={20}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </Section>
